@@ -135,7 +135,14 @@ export async function chatCompletion(ctx) {
   ensureCallAI(ctx);
   const { provider, model, temperature, maxTokens, stopSequences } = ctx.config;
   let { systemPrompt } = ctx.config;
-  let messages = toMessages(ctx.inputs);
+  // ADR 0498 addendum (2026-11-08), pack 1.6.0 — scalar compatibility, chatCompletion
+  // only: a named string edge (e.g. RAG `augmentedPrompt`) into the default port reaches
+  // the node as a bare string. A non-empty string is exactly one user turn, contents
+  // untouched (no trim, whitespace-only kept); the empty string is the existing empty
+  // case. Shared `toMessages` and every other node are unchanged.
+  let messages = typeof ctx.inputs === 'string'
+    ? (ctx.inputs.length > 0 ? [{ role: 'user', content: ctx.inputs }] : [])
+    : toMessages(ctx.inputs);
   // CC-CHAIN-6 — a SOURCE node whose only data is a `{{params.*}}` frozen into its
   // systemPrompt (19 shipped chains) has no user turn when run with empty inputs,
   // and providers that require one (Anthropic) reject the request. The system
