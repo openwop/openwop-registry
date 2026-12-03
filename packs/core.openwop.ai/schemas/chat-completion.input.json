@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://packs.openwop.dev/core.openwop.ai/1.6.0/chat-completion.input.json",
+  "$id": "https://packs.openwop.dev/core.openwop.ai/1.6.1/chat-completion.input.json",
   "title": "ChatCompletionInput",
   "description": "Input for the chat-completion node. `messages` is the CANONICAL form, but it is NOT required: `toMessages` (packs/core.openwop.ai/index.mjs) accepts, in order — (1) a non-empty `messages` array; (2) any of `prompt`/`text`/`message`/`content`/`input` as a non-empty string; (3) ANY other string-valued property; (4) all remaining structured properties, JSON-stringified into one user turn. Only a completely empty input object yields no messages.\n\nThis schema previously declared `required: [\"messages\"]` with `additionalProperties: false`, which was wrong in both directions: it demanded a field the node does not need, and forbade the exact alternative fields the node reads. Nothing validates node inputs at dispatch (ADR 0498 §Open), so the schema was pure documentation — and it documented a contract the implementation never had.\n\nPack 1.6.0 also accepts a bare string input (chatCompletion only): see the second `oneOf` branch.",
   "oneOf": [

@@ -66,8 +66,11 @@ function ensureCallAI(ctx) {
  * controlled and stays unmarked; assistant-role content is downstream of
  * the original user wrap and stays unmarked.
  *
- * Idempotent: messages whose `content` already contains an `<UNTRUSTED>`
- * substring (e.g., multi-turn re-feed) are NOT rewrapped.
+ * Idempotent: only content that BEGINS with `<UNTRUSTED>` and ENDS with
+ * `</UNTRUSTED>` is treated as already wrapped (e.g., multi-turn re-feed).
+ * A bare substring check let untrusted text opt out of wrapping just by
+ * containing the marker (pack 1.6.1, from Codex b67ba8c). This framing check
+ * does not parse interior delimiters or establish provenance.
  *
  * Returns the input array verbatim when ctx.trustBoundary is absent or
  * `'trusted'` — zero behavioral change for non-MCP-mount runs.
@@ -107,7 +110,7 @@ function applyUntrustedMarkers(messages, trustBoundary) {
   if (trustBoundary !== 'untrusted' || !Array.isArray(messages)) return messages;
   return messages.map((m) => {
     if (!m || m.role !== 'user' || typeof m.content !== 'string') return m;
-    if (m.content.includes('<UNTRUSTED>')) return m; // already wrapped
+    if (m.content.startsWith('<UNTRUSTED>') && m.content.endsWith('</UNTRUSTED>')) return m; // already wrapped
     return { ...m, content: `<UNTRUSTED>${m.content}</UNTRUSTED>` };
   });
 }

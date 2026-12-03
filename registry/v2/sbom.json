@@ -756,6 +756,24 @@
       ]
     },
     {
+      "bom-ref": "pkg:openwop/core.openwop.ai@1.6.1",
+      "type": "library",
+      "name": "core.openwop.ai",
+      "version": "1.6.1",
+      "externalReferences": [
+        {
+          "type": "bom",
+          "url": "/v2/packs/core.openwop.ai/-/1.6.1.sbom.json",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "0ac3c7b0920bba6c429dd65cff4f8e7878b116251f9ccbad4fae6ae04ef1e2d4"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "bom-ref": "pkg:openwop/core.openwop.artifact-types@1.0.1",
       "type": "library",
       "name": "core.openwop.artifact-types",
