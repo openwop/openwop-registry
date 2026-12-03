@@ -46,6 +46,9 @@ node scripts/check-pack-schema-ids.mjs
 echo "[jcs] The signer's canonical JSON is RFC 8785 JCS over I-JSON, and every committed pack.json keeps its bytes (RFC 0212)..."
 node --test scripts/test-jcs.mjs
 
+echo "[ai-untrusted] core.openwop.ai wraps untrusted user turns unless the message is a complete <UNTRUSTED>…</UNTRUSTED> frame (pack 1.6.1)..."
+node --test scripts/test-ai-untrusted-markers.mjs
+
 # ── v2 leg (RFC 0177 §A.2 — the parallel registry/v2 tree gets the SAME gate) ──
 # Validates registry/v2 whenever registry/v2/packs exists (it is committed). The
 # tree is written by `scripts/auto-register.mjs --tree v2`: the `registry-v2-sign`

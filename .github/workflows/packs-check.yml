@@ -19,6 +19,7 @@ on:
       - 'packs/**'
       - 'scripts/check-agent-tool-allowlist.mjs'
       - 'scripts/check-pack-schema-ids.mjs'
+      - 'scripts/test-ai-untrusted-markers.mjs'
       - '.github/workflows/packs-check.yml'
   push:
     branches: [main]
@@ -26,6 +27,7 @@ on:
       - 'packs/**'
       - 'scripts/check-agent-tool-allowlist.mjs'
       - 'scripts/check-pack-schema-ids.mjs'
+      - 'scripts/test-ai-untrusted-markers.mjs'
       - '.github/workflows/packs-check.yml'
 
 concurrency:
@@ -57,6 +59,9 @@ jobs:
         # current batch touched while allowing the legacy partials a separate
         # cleanup track.
         run: node scripts/check-pack-schema-ids.mjs
+
+      - name: AI untrusted-marker framing (core.openwop.ai 1.6.1)
+        run: node --test scripts/test-ai-untrusted-markers.mjs
 
       - name: Served indexes match their tree's publication rule
         # The two registry trees hold deliberately different things: the v2 tree
