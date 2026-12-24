@@ -1,6 +1,6 @@
 {
   "name": "core.openwop.hitl",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Human-in-the-loop primitives. form-request, approval-request, ask-user — each suspends the run via the existing interrupt mechanism. Zero npm deps.",
   "author": "OpenWOP Working Group",
   "license": "Apache-2.0",
