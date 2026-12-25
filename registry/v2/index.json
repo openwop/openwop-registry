@@ -1,6 +1,6 @@
 {
   "registryVersion": "1.0.0",
-  "generatedAt": "2026-12-03T15:21:27.230Z",
+  "generatedAt": "2026-12-25T15:13:38.373Z",
   "packCount": 185,
   "packs": [
     {
@@ -1071,7 +1071,7 @@
     {
       "name": "core.openwop.hitl",
       "kind": "node",
-      "latestVersion": "1.0.1",
+      "latestVersion": "1.0.2",
       "description": "Human-in-the-loop primitives. form-request, approval-request, ask-user — each suspends the run via the existing interrupt mechanism. Zero npm deps.",
       "license": "Apache-2.0",
       "tags": [],
