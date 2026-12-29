@@ -6966,6 +6966,24 @@
       ]
     },
     {
+      "bom-ref": "pkg:openwop/vendor.openwop.openflow3d-twin3d-viewer@0.1.0",
+      "type": "library",
+      "name": "vendor.openwop.openflow3d-twin3d-viewer",
+      "version": "0.1.0",
+      "externalReferences": [
+        {
+          "type": "bom",
+          "url": "/v2/packs/vendor.openwop.openflow3d-twin3d-viewer/-/0.1.0.sbom.json",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "c603245275075840ebb9c2f33f3f3b7b56f0530c9626772902de089bc25bb1d8"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "bom-ref": "pkg:openwop/vendor.openwop.prompt-sample@1.0.1",
       "type": "library",
       "name": "vendor.openwop.prompt-sample",
