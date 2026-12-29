@@ -1584,6 +1584,24 @@
       ]
     },
     {
+      "bom-ref": "pkg:openwop/core.openwop.hitl@2.0.0",
+      "type": "library",
+      "name": "core.openwop.hitl",
+      "version": "2.0.0",
+      "externalReferences": [
+        {
+          "type": "bom",
+          "url": "/v2/packs/core.openwop.hitl/-/2.0.0.sbom.json",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "316a6285d33c3be69f308f69ab8ea34cbc2162d363b7aa97e277f945e567dbdc"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "bom-ref": "pkg:openwop/core.openwop.http@2.0.1",
       "type": "library",
       "name": "core.openwop.http",
