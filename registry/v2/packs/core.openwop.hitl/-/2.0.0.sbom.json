@@ -1,0 +1,277 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "bom-ref": "pkg:openwop/core.openwop.hitl@2.0.0",
+      "type": "library",
+      "name": "core.openwop.hitl",
+      "version": "2.0.0",
+      "description": "Human-in-the-loop primitives. form-request, approval-request, ask-user — each suspends the run via the existing interrupt mechanism. Zero npm deps.",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://openwop.dev/packs/core.openwop.hitl"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/openwop/openwop"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "08b4ae1c8d52daec6cf24c9b72bc062b9203fc9497c22dd4c3410a12d7260820"
+        }
+      ],
+      "purl": "pkg:openwop/core.openwop.hitl@2.0.0"
+    },
+    "tools": [
+      {
+        "vendor": "openwop",
+        "name": "generate-sbom.mjs",
+        "version": "1"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "file",
+      "name": "LICENSE",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "106d956d874967f4a27019d89a10604ba9f52227b5a1d2dba79e622cfb9f63c7"
+        }
+      ],
+      "properties": [
+        {
+          "name": "openwop:size",
+          "value": "119"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "README.md",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "43e662b7f9533b10b86bc9072e71753bcc32ee716959cf5cc0472e4912db2b25"
+        }
+      ],
+      "properties": [
+        {
+          "name": "openwop:size",
+          "value": "4283"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "index.mjs",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b633f9949e7d9887a5550db63c7604514988eab0da95c189c9d6e6157998d6ca"
+        }
+      ],
+      "properties": [
+        {
+          "name": "openwop:size",
+          "value": "7062"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "keys/pack.json.sig",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e33654c669f8dfab37adfe5ea6619a51925996f40e75ac1af9db119b5b864c4f"
+        }
+      ],
+      "properties": [
+        {
+          "name": "openwop:size",
+          "value": "64"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "pack.json",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "94f36b340efade941fd9bd107cc70ff845d06d5bcc8d09a49a1884054f01f474"
+        }
+      ],
+      "properties": [
+        {
+          "name": "openwop:size",
+          "value": "2174"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "schemas/approval-request.config.json",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "50af9d35a30ca5a35a31ee06057bf4d8a550116364cc1e446e56c1aab47eb92c"
+        }
+      ],
+      "properties": [
+        {
+          "name": "openwop:size",
+          "value": "1012"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "schemas/approval-request.input.json",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6f5e4260338dbeee258ff1bed926eea7ea2d058bcc3b13faf0f81c25f05686d5"
+        }
+      ],
+      "properties": [
+        {
+          "name": "openwop:size",
+          "value": "428"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "schemas/approval-request.output.json",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "235575eb9f723e7a4538da2ca2c3e8ea91c9402c1080b55b7d5f2110de57cb57"
+        }
+      ],
+      "properties": [
+        {
+          "name": "openwop:size",
+          "value": "657"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "schemas/ask-user.config.json",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6474589bfa343f6f92910bd20bc8096524a30e50e1606e4f0655c9ec8e7b7464"
+        }
+      ],
+      "properties": [
+        {
+          "name": "openwop:size",
+          "value": "326"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "schemas/ask-user.input.json",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "788d1b14348c8df25d441be20f956a43c79e6edf5894b637a366a73b144e6046"
+        }
+      ],
+      "properties": [
+        {
+          "name": "openwop:size",
+          "value": "374"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "schemas/ask-user.output.json",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "293233bfdc2541ef32d3db046ed26d79eb7f48e1b5ba1ea4b47c3a72f95ccc5e"
+        }
+      ],
+      "properties": [
+        {
+          "name": "openwop:size",
+          "value": "498"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "schemas/form-request.config.json",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "87cf32129f269c682ca20f6baaacaf66fee2fd61d29d772e844e76c4dadadbcf"
+        }
+      ],
+      "properties": [
+        {
+          "name": "openwop:size",
+          "value": "611"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "schemas/form-request.input.json",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "cc2dac5bed64ec85e911154ce9fb86872f7f66cd4362f330706477187348ca64"
+        }
+      ],
+      "properties": [
+        {
+          "name": "openwop:size",
+          "value": "382"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "schemas/form-request.output.json",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "fc9ca01017ed77ce00da96bddf030f88b51a5275c5fcb90791dd3d9cd54d83c0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "openwop:size",
+          "value": "670"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "pkg:openwop/core.openwop.hitl@2.0.0",
+      "dependsOn": []
+    }
+  ]
+}
