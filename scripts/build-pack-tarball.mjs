@@ -50,8 +50,11 @@
  *   - uid/gid: 0; uname/gname: ""
  *   - mode: 644 (files only — no directory entries)
  *   - entry order: lexicographic by path
- *   - file set: pack.json, LICENSE, README.md, index.mjs, schemas/*, keys/*, prompts/*,
- *               plus the file `runtime.entry` names (any language but `remote`)
+ *   - file set: pack.json, LICENSE, NOTICE, THIRD_PARTY_LICENSES.txt, README.md,
+ *               index.mjs, schemas/*, keys/*, prompts/*,
+ *               plus the file `runtime.entry` names (any language but `remote`),
+ *               plus, for a `frontend-plugin` pack, every `uiPlugins[].entry` file
+ *               and the pack's other top-level `.json` files (build provenance)
  *               (everything else — node_modules, __tests__, .DS_Store,
  *               .git — excluded)
  *
@@ -216,7 +219,11 @@ function buildUstarGzip(entries) {
 
 // ─── pack walk ───────────────────────────────────────────────────────
 
-const ALLOWED_TOPS = new Set(['pack.json', 'README.md', 'LICENSE', 'index.mjs']);
+// THIRD_PARTY_LICENSES.txt / NOTICE: a pack that bundles third-party code (a
+// frontend-plugin's generated entry.html inlines its libraries) must ship their
+// licence texts with it, or the published tarball redistributes that code
+// without them.
+const ALLOWED_TOPS = new Set(['pack.json', 'README.md', 'LICENSE', 'NOTICE', 'THIRD_PARTY_LICENSES.txt', 'index.mjs']);
 // Per-dir bundled file extensions. `prompts/` carries agent `systemPromptRef`
 // bodies (.md/.txt) — RFC 0003 §C requires a manifest's referenced prompt to ship
 // inside the tarball, so an installing host can resolve it (a missing prompt is a
@@ -246,6 +253,37 @@ function runtimeEntryPath(packDir, manifest) {
   return rel;
 }
 
+/** A manifest-declared path that must be bundled: relative, inside the pack, a file. */
+function declaredFilePath(packDir, raw, what) {
+  const rel = raw.replace(/^\.\//, '');
+  if (rel === '' || rel.startsWith('/') || rel.split('/').includes('..')) throw new Error(`${what} ${JSON.stringify(raw)} must be a relative path inside the pack`);
+  if (Buffer.byteLength(rel, 'utf8') > 100) throw new Error(`${what} ${JSON.stringify(rel)} is longer than the 100-byte USTAR name field this writer supports`);
+  const full = join(packDir, rel);
+  if (!existsSync(full) || !statSync(full).isFile()) throw new Error(`${what} ${JSON.stringify(rel)} is not a file in the pack`);
+  return rel;
+}
+
+/**
+ * A `frontend-plugin` pack (RFC 0117) is its `uiPlugins[].entry` bundles: that is
+ * what the host serves into the plugin frame. The fixed allowlist above never
+ * named them, so a frontend-plugin tarball carried only pack.json and README.md
+ * and installed a pack whose every plugin 404s. Its other top-level `.json` files
+ * are build provenance (e.g. the source pin that records the sha256 of a
+ * generated entry), which an installer needs to check the entry against.
+ */
+function frontendPluginPaths(packDir, manifest) {
+  if (manifest?.kind !== 'frontend-plugin') return [];
+  const out = [];
+  for (const p of Array.isArray(manifest.uiPlugins) ? manifest.uiPlugins : []) {
+    if (typeof p?.entry !== 'string') throw new Error(`uiPlugins[${JSON.stringify(p?.pluginId)}].entry must be a string`);
+    out.push(declaredFilePath(packDir, p.entry, `uiPlugins[${JSON.stringify(p.pluginId)}].entry`));
+  }
+  for (const name of readdirSync(packDir).sort()) {
+    if (name.endsWith('.json') && name !== 'pack.json' && name !== 'pack.sig.json' && statSync(join(packDir, name)).isFile()) out.push(name);
+  }
+  return out;
+}
+
 function walkPack(packDir, manifest) {
   const entries = [];
   for (const name of readdirSync(packDir).sort()) {
@@ -265,6 +303,9 @@ function walkPack(packDir, manifest) {
   }
   const entry = runtimeEntryPath(packDir, manifest);
   if (entry !== null && !entries.some((e) => e.name === entry)) entries.push({ name: entry, content: readFileSync(join(packDir, entry)) });
+  for (const rel of frontendPluginPaths(packDir, manifest)) {
+    if (!entries.some((e) => e.name === rel)) entries.push({ name: rel, content: readFileSync(join(packDir, rel)) });
+  }
   entries.sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
   return entries;
 }
