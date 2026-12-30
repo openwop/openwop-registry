@@ -40,7 +40,8 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SCHEMAS_V2 = join(ROOT, 'schemas', 'v2');
 const SOURCE = join(ROOT, 'packs');
 const SERVED = join(ROOT, 'registry', 'v2', 'packs');
-const KIND_SCHEMA = { node: 'node', 'workflow-chain': 'workflow-chain', 'artifact-type': 'artifact-type', card: 'chat-card', 'form-content': 'form-content', prompt: 'prompt', connection: 'connection' };
+// The schema file stem per kind. `frontend-plugin-manifest` has no `-pack-` infix (RFC 0117).
+const KIND_SCHEMA = { node: 'node-pack-manifest', 'workflow-chain': 'workflow-chain-pack-manifest', 'artifact-type': 'artifact-type-pack-manifest', card: 'chat-card-pack-manifest', 'form-content': 'form-content-pack-manifest', prompt: 'prompt-pack-manifest', connection: 'connection-pack-manifest', 'frontend-plugin': 'frontend-plugin-manifest' };
 
 const ajv = new Ajv2020({ strict: false, allErrors: true });
 addFormats(ajv);
@@ -50,7 +51,7 @@ for (const f of readdirSync(SCHEMAS_V2).filter((x) => x.endsWith('.json')).sort(
 }
 const validatorFor = (kind) => {
   const k = KIND_SCHEMA[kind ?? 'node'];
-  return k === undefined ? null : ajv.getSchema(`https://openwop.dev/spec/v2/${k}-pack-manifest.schema.json`) ?? null;
+  return k === undefined ? null : ajv.getSchema(`https://openwop.dev/spec/v2/${k}.schema.json`) ?? null;
 };
 const fmt = (errs) => (errs ?? []).slice(0, 3).map((e) => `${e.instancePath || '/'} ${e.message}`).join('; ');
 const semverCmp = (a, b) => { const p = (v) => v.split(/[.+-]/).slice(0, 3).map(Number); const [x, y] = [p(a), p(b)]; for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] - y[i]; return 0; };
